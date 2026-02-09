@@ -1,5 +1,6 @@
 package com.ecommerce.project.exceptions;
 
+import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -37,4 +38,21 @@ public class MyGlobalExceptionHandler {
         APIResponse apiResponse = new APIResponse(message,false);
         return new ResponseEntity<>(apiResponse,HttpStatus.BAD_REQUEST);
     }
+
+//        @ExceptionHandler(ConstraintViolationException.class)
+//        public ResponseEntity<Map<String, String>> handleValidationException(
+//                ConstraintViolationException ex) {
+//
+//            Map<String, String> errors = new HashMap<>();
+//
+//            ex.getConstraintViolations().forEach(violation -> {
+//                String field = violation.getPropertyPath().toString();
+//                String message = violation.getMessage();
+//                errors.put(field, message);
+//            });
+//
+//            return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
+//        }
+
+
 }
